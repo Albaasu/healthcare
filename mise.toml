@@ -1,0 +1,29 @@
+[tools]
+go = "latest"
+
+[env]
+_.file = ".env"
+
+[tasks.dev]
+description = "Start the local Supabase stack, then web (Vite) + api (Go) dev servers via turbo"
+run = ["supabase start", "pnpm dev"]
+
+[tasks."dev:web"]
+description = "Start only the web dev server"
+run = "pnpm --filter web dev"
+
+[tasks."dev:api"]
+description = "Start only the api dev server"
+run = "pnpm --filter api dev"
+
+[tasks."db:start"]
+description = "Start the local Supabase stack (Postgres + Auth) via Docker"
+run = "supabase start"
+
+[tasks."db:stop"]
+description = "Stop the local Supabase stack"
+run = "supabase stop"
+
+[tasks."db:status"]
+description = "Show local Supabase URLs and keys"
+run = "supabase status"

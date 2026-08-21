@@ -1,0 +1,1 @@
+export { WeightPanel } from './WeightPanel';

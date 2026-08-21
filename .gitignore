@@ -1,0 +1,7 @@
+.env
+node_modules/
+dist/
+apps/api/api
+.DS_Store
+supabase/.branches
+supabase/.temp

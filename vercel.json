@@ -1,0 +1,16 @@
+{
+  "services": {
+    "web": {
+      "root": "apps/web",
+      "entrypoint": "Dockerfile.vercel"
+    },
+    "api": {
+      "root": "apps/api",
+      "entrypoint": "Dockerfile.vercel"
+    }
+  },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": { "service": "api" } },
+    { "source": "/(.*)", "destination": { "service": "web" } }
+  ]
+}
